@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Інформаційні технології та суспільство — Інтерактивний робочий аркуш (9 клас)</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --card-white: #FFFFFF;
+      --sun-yellow: #FFD166;
+      --coral-red: #FF6B6B;
+      --mint-green: #06D6A0;
+      --ocean-blue: #118AB2;
+      --deep-slate: #2B2D42;
+      --muted-slate: #555B6E;
+      --border-soft: #E6E2D6;
+      --shadow-sm: 0 4px 14px rgba(43, 45, 66, 0.07);
+      --shadow-md: 0 10px 26px rgba(43, 45, 66, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(255, 209, 102, 0.25) 0, transparent 28%),
+        radial-gradient(circle at 92% 14%, rgba(6, 214, 160, 0.18) 0, transparent 30%),
+        radial-gradient(circle at 12% 85%, rgba(17, 138, 178, 0.14) 0, transparent 30%);
+      color: var(--deep-slate);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Sticky Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 12px 20px;
+    }
+
+    .top-bar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--deep-slate);
+    }
+
+    .brand-pill {
+      background: var(--ocean-blue);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header-student-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6, 214, 160, 0.18);
+      color: #047859;
+      border: 1.5px solid var(--mint-green);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .header-student-pill.visible {
+      display: inline-flex;
+    }
+
+    .progress-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--sun-yellow);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 10px;
+      background: #EFECE4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ocean-blue), var(--mint-green));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .btn-reset {
+      background: #fff;
+      color: var(--deep-slate);
+      border: 2px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--coral-red);
+      color: var(--coral-red);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 26px 18px 60px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #118AB2 0%, #06D6A0 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 32px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 210px;
+      height: 210px;
+      background: rgba(255, 209, 102, 0.28);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.05rem;
+      max-width: 780px;
+      opacity: 0.96;
+    }
+
+    /* Student Info Card */
+    .student-card {
+      background: var(--card-white);
+      border: 2px solid var(--ocean-blue);
+      border-radius: 20px;
+      padding: 18px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .student-field-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .student-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(255, 209, 102, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .student-label {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--deep-slate);
+      white-space: nowrap;
+    }
+
+    .student-input {
+      flex: 1;
+      min-width: 230px;
+      max-width: 420px;
+      padding: 10px 15px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--deep-slate);
+      background: #FAF9F4;
+      border: 2px solid #C8C4B8;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .student-input:focus {
+      border-color: var(--ocean-blue);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(17, 138, 178, 0.12);
+    }
+
+    .student-input.has-value {
+      border-color: var(--mint-green);
+      background: rgba(6, 214, 160, 0.08);
+    }
+
+    .student-status-badge {
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #F4F1E8;
+      color: var(--muted-slate);
+      transition: all 0.25s ease;
+    }
+
+    .student-status-badge.active {
+      background: rgba(6, 214, 160, 0.2);
+      color: #047859;
+    }
+
+    /* Theory Reference Section */
+    .theory-section {
+      margin-bottom: 34px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .section-heading span.badge {
+      background: var(--sun-yellow);
+      color: var(--deep-slate);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .theory-card {
+      background: var(--card-white);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .theory-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .theory-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theory-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F4F9FB;
+    }
+
+    .theory-card h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ocean-blue);
+    }
+
+    .theory-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted-slate);
+    }
+
+    /* Exercise Card */
+    .exercise-card {
+      background: var(--card-white);
+      border-radius: 24px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .exercise-card.completed {
+      border-color: var(--mint-green);
+      box-shadow: 0 8px 24px rgba(6, 214, 160, 0.14);
+    }
+
+    .exercise-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .exercise-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--ocean-blue);
+      background: rgba(17, 138, 178, 0.1);
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .exercise-status {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #F2EFE9;
+      color: var(--muted-slate);
+    }
+
+    .exercise-card.completed .exercise-status {
+      background: rgba(6, 214, 160, 0.18);
+      color: #048A67;
+    }
+
+    .exercise-title {
+      margin: 0 0 8px;
+      font-size: 1.16rem;
+      font-weight: 800;
+    }
+
+    .exercise-hint {
+      margin: 0 0 18px;
+      font-size: 0.93rem;
+      color: var(--muted-slate);
+    }
+
+    /* Animations & Feedback States */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake-error {
+      animation: shake 0.45s ease;
+      background-color: var(--coral-red) !important;
+      border-color: #D94848 !important;
+      color: #FFFFFF !important;
+    }
+
+    .state-correct {
+      background-color: var(--mint-green) !important;
+      border-color: #05B386 !important;
+      color: #0D2B22 !important;
+      font-weight: 700;
+    }
+
+    /* Multiple Choice Options */
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .mc-btn {
+      background: #FAF8F2;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--deep-slate);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mc-btn:hover:not(:disabled) {
+      border-color: var(--ocean-blue);
+      background: #F0F8FB;
+      transform: translateY(-2px);
+    }
+
+    .mc-btn:disabled {
+      cursor: default;
+    }
+
+    .mc-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sun-yellow);
+      color: var(--deep-slate);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Vertical Sequence Sorting */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 760px;
+      margin-bottom: 16px;
+    }
+
+    .seq-item {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.97rem;
+      color: var(--deep-slate);
+      border: 2px solid rgba(43, 45, 66, 0.14);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.3s ease;
+    }
+
+    .seq-item:active {
+      cursor: grabbing;
+    }
+
+    .seq-item.locked {
+      cursor: default;
+      background-color: var(--mint-green) !important;
+      border-color: #05B386 !important;
+      color: #0B2920 !important;
+    }
+
+    .seq-handle {
+      font-size: 1.1rem;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+
+    .seq-c1 { background-color: #FFE599; }
+    .seq-c2 { background-color: #FFD6A5; }
+    .seq-c3 { background-color: #BDB2FF; }
+    .seq-c4 { background-color: #A0C4FF; }
+    .seq-c5 { background-color: #FFADAD; }
+
+    /* Matching (2 Columns) */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 720px) {
+      .match-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-source {
+      background: var(--sun-yellow);
+      color: var(--deep-slate);
+      border: 2px solid #E5B84B;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 3px 10px rgba(255, 209, 102, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .match-source.used {
+      opacity: 0.35;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .match-target {
+      background: #F8F7F2;
+      border: 2px dashed #B8B4A6;
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .match-target.drag-over {
+      border-color: var(--ocean-blue);
+      background: #E8F5FA;
+    }
+
+    .match-target.matched {
+      border-style: solid;
+      background: var(--mint-green);
+      border-color: #05B386;
+      color: #0B2920;
+    }
+
+    .matched-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.88);
+      color: #046C50;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      align-self: flex-start;
+    }
+
+    /* Image Labeling (Vertical images on left, labels on right) */
+    .label-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 740px) {
+      .label-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .label-items-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .label-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #FAF9F5;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .label-svg-box {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border-radius: 14px;
+      border: 1.5px solid #E2DFD5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .label-dropzone {
+      flex: 1;
+      min-height: 48px;
+      border: 2px dashed #AEB4C0;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: #8D94A5;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .label-dropzone.drag-over {
+      border-color: var(--ocean-blue);
+      background: #EAF6FB;
+    }
+
+    .label-dropzone.filled {
+      border-style: solid;
+      background: var(--mint-green);
+      border-color: #05B386;
+      color: #0B2920;
+    }
+
+    .label-chips-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #F4F8FA;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid #DCEBF2;
+    }
+
+    .label-chip {
+      background: var(--ocean-blue);
+      color: #FFFFFF;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 3px 10px rgba(17, 138, 178, 0.25);
+    }
+
+    .label-chip.used {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    /* Image Selection Grid */
+    .img-select-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+    }
+
+    .img-choice-btn {
+      background: #FAF9F5;
+      border: 3px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 138px;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .img-choice-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: var(--ocean-blue);
+      background: #F0F9FC;
+    }
+
+    .img-choice-btn:disabled {
+      cursor: default;
+    }
+
+    /* Fill in the Blanks with Word Bank */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #F7F5EE;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-soft);
+      margin-bottom: 18px;
+    }
+
+    .word-chip {
+      background: var(--sun-yellow);
+      color: var(--deep-slate);
+      border: 2px solid #E5B94C;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .word-chip.used {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .cloze-text {
+      font-size: 1.05rem;
+      line-height: 2.15;
+      background: #FCFBF8;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 122px;
+      height: 34px;
+      padding: 0 10px;
+      margin: 0 4px;
+      vertical-align: middle;
+      border: 2px dashed var(--ocean-blue);
+      border-radius: 8px;
+      background: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--ocean-blue);
+      transition: all 0.2s ease;
+    }
+
+    .blank-slot.drag-over {
+      background: #E2F4FA;
+      transform: scale(1.04);
+    }
+
+    .blank-slot.filled {
+      border-style: solid;
+      background: var(--mint-green);
+      border-color: #05B386;
+      color: #0B2920;
+    }
+
+    /* Keyboard Fill in the Blanks & Open Question */
+    .typing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .typing-row {
+      font-size: 1.02rem;
+      background: #FAF9F4;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      line-height: 1.8;
+    }
+
+    .text-input {
+      border: 2px solid #BCC2CE;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--deep-slate);
+      background: #FFFFFF;
+      outline: none;
+      width: 175px;
+      max-width: 100%;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--ocean-blue);
+    }
+
+    .open-q-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .open-q-input {
+      width: 280px;
+      padding: 11px 14px;
+      font-size: 1rem;
+    }
+
+    .btn-check {
+      background: var(--ocean-blue);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 22px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(17, 138, 178, 0.25);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-check:hover:not(:disabled) {
+      background: #0E7496;
+      transform: translateY(-1px);
+    }
+
+    .btn-check:disabled {
+      background: var(--mint-green);
+      color: #0B2920;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* Floating Drag Ghost */
+    .drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.94;
+      transform: scale(1.04) rotate(1.5deg);
+      box-shadow: 0 14px 30px rgba(43, 45, 66, 0.25);
+      margin: 0 !important;
+    }
+
+    /* Footer Download Section */
+    .footer-download {
+      margin-top: 38px;
+      background: #FFFFFF;
+      border: 2px solid var(--sun-yellow);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .footer-download h2 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    .footer-download p {
+      margin: 0 0 18px;
+      color: var(--muted-slate);
+      font-size: 0.96rem;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #FF6B6B 0%, #FFD166 100%);
+      color: var(--deep-slate);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(255, 107, 107, 0.38);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-badge">
+        <span class="brand-pill">9 КЛАС • ІНФОРМАТИКА</span>
+        <span>ІТ та суспільство</span>
+        <span class="header-student-pill" id="header-student-pill"></span>
+      </div>
+      <div class="progress-controls">
+        <div class="progress-box" aria-live="polite">
+          <span id="progress-label">Виконано: 0 / 12 завдань</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-reset" id="btn-reset-all">Почати заново</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <h1>Інформаційні технології та суспільство</h1>
+      <p>Інтерактивний робочий аркуш для 9 класу: повтори ключові етапи історії обчислювальної техніки, внесок українських науковців, SMART-технології та цифрові інструменти демократичного суспільства.</p>
+    </section>
+
+    <!-- Student Name & Surname Card -->
+    <section class="student-card" aria-label="Дані учня">
+      <div class="student-field-group">
+        <div class="student-icon-box">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="11" r="5.5" fill="#118AB2"></circle>
+            <path d="M6.5 26C6.5 21.2 10.6 18 16 18C21.4 18 25.5 21.2 25.5 26" stroke="#118AB2" stroke-width="2.8" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <label for="student-name-input" class="student-label">Прізвище та ім'я учня:</label>
+        <input type="text" id="student-name-input" class="student-input" placeholder="Введи своє прізвище та ім'я..." autocomplete="name" value="">
+      </div>
+      <span class="student-status-badge" id="student-status-badge">Підпиши роботу перед виконанням</span>
+    </section>
+
+    <!-- Theoretical Reference -->
+    <section class="theory-section">
+      <h2 class="section-heading">
+        <span class="badge">ДОВІДНИК</span>
+        <span>Коротка шпаргалка з теми</span>
+      </h2>
+      <div class="theory-grid">
+        <article class="theory-card">
+          <div class="theory-card-header">
+            <div class="theory-icon">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <rect x="6" y="8" width="24" height="16" rx="3" fill="#118AB2"></rect>
+                <rect x="9" y="11" width="18" height="10" rx="1.5" fill="#FFD166"></rect>
+                <path d="M13 28H23M18 24V28" stroke="#2B2D42" stroke-width="2.5" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <h3>Покоління ЕОМ</h3>
+          </div>
+          <p><strong>І покоління</strong> — вакуумні лампи; <strong>ІІ</strong> — напівпровідникові транзистори; <strong>ІІІ</strong> — інтегральні мікросхеми; <strong>IV</strong> — великі інтегральні схеми та мікропроцесори; <strong>V</strong> — штучний інтелект і паралельні обчислення.</p>
+        </article>
+
+        <article class="theory-card">
+          <div class="theory-card-header">
+            <div class="theory-icon">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <rect x="7" y="6" width="22" height="24" rx="3" fill="#06D6A0"></rect>
+                <path d="M12 13H24M12 18H21M12 23H18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <h3>Розвиток програмних засобів</h3>
+          </div>
+          <p>Еволюція програмного забезпечення пройшла шлях від <strong>машинних кодів</strong> (0 і 1) та <strong>асемблера</strong> до мов високого рівня, графічних операційних систем (GUI) і сучасних <strong>хмарних платформ</strong>.</p>
+        </article>
+
+        <article class="theory-card">
+          <div class="theory-card-header">
+            <div class="theory-icon">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="12" fill="#FFD166"></circle>
+                <path d="M12 16H24V22C24 23.1 23.1 24 22 24H14C12.9 24 12 23.1 12 22V16Z" fill="#118AB2"></path>
+                <path d="M12 12H24V16H12V12Z" fill="#FFD166"></path>
+                <circle cx="18" cy="18" r="12" stroke="#118AB2" stroke-width="2.5"></circle>
+              </svg>
+            </div>
+            <h3>Українські науковці</h3>
+          </div>
+          <p><strong>Сергій Лебедєв</strong> створив у Києві МЕСМ (1950–1951) — перший ЕОМ у континентальній Європі. <strong>Катерина Ющенко</strong> розробила Адресну мову програмування. <strong>Віктор Глушков</strong> заснував Інститут кібернетики та проєкт ОГАС.</p>
+        </article>
+
+        <article class="theory-card">
+          <div class="theory-card-header">
+            <div class="theory-icon">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="5" fill="#FF6B6B"></circle>
+                <circle cx="8" cy="10" r="3" fill="#118AB2"></circle>
+                <circle cx="28" cy="10" r="3" fill="#06D6A0"></circle>
+                <circle cx="8" cy="26" r="3" fill="#FFD166"></circle>
+                <circle cx="28" cy="26" r="3" fill="#118AB2"></circle>
+                <path d="M10.5 11.8L14.5 15M25.5 11.8L21.5 15M10.5 24.2L14.5 21M25.5 24.2L21.5 21" stroke="#2B2D42" stroke-width="2"></path>
+              </svg>
+            </div>
+            <h3>Інтернет речей та SMART</h3>
+          </div>
+          <p><strong>IoT</strong> об'єднує фізичні пристрої з датчиками в мережу для автоматичного обміну даними. Сфери SMART-технологій: <strong>розумний дім, розумне місто, медицина та агровиробництво</strong>.</p>
+        </article>
+
+        <article class="theory-card">
+          <div class="theory-card-header">
+            <div class="theory-icon">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <path d="M18 5L29 10V18C29 24.5 24.2 29.8 18 31.5C11.8 29.8 7 24.5 7 18V10L18 5Z" fill="#06D6A0"></path>
+                <path d="M13.5 18.5L16.5 21.5L23 15" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <h3>ІТ для демократії та бізнесу</h3>
+          </div>
+          <p><strong>Електронний підпис (КЕП)</strong> засвідчує особу в мережі. <strong>Електронне урядування</strong> («Дія», е-петиції, відкриті дані) спрощує взаємодію з державою. <strong>Інтернет-маркетинг</strong> (SEO, SMM, таргетинг) просуває товари онлайн.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXERCISE 1: Multiple Choice -->
+    <section class="exercise-card" id="ex-1" data-ex="1">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 1 • Вибір одного варіанта</span>
+        <span class="exercise-status" id="status-1">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Хто з українських науковців у 1955 році створив Адресну мову програмування — одну з перших у світі мов високого рівня з непрямою адресацією?</h3>
+      <p class="exercise-hint">Натисни на правильний варіант відповіді.</p>
+      <div class="mc-options">
+        <button type="button" class="mc-btn" data-correct="false"><span class="mc-letter">А</span>Сергій Лебедєв</button>
+        <button type="button" class="mc-btn" data-correct="true"><span class="mc-letter">Б</span>Катерина Ющенко</button>
+        <button type="button" class="mc-btn" data-correct="false"><span class="mc-letter">В</span>Віктор Глушков</button>
+        <button type="button" class="mc-btn" data-correct="false"><span class="mc-letter">Г</span>Борис Патон</button>
+      </div>
+    </section>
+
+    <!-- EXERCISE 2: Vertical Sequence (Without generation labels + Check button) -->
+    <section class="exercise-card" id="ex-2" data-ex="2">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 2 • Встановлення послідовності</span>
+        <span class="exercise-status" id="status-2">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Розташуй етапи хронології розвитку обчислювальних пристроїв у правильному порядку — від найдавнішого (згори) до найсучаснішого (знизу).</h3>
+      <p class="exercise-hint">Перетягни різнокольорові блоки вгору або вниз мишкою чи пальцем, а потім натисни «Перевірити».</p>
+      <div class="seq-list" id="seq-list-2">
+        <div class="seq-item seq-c3" data-order="4">
+          <span>Обчислювальні машини на інтегральних мікросхемах</span>
+          <span class="seq-handle">☰</span>
+        </div>
+        <div class="seq-item seq-c1" data-order="1">
+          <span>Механічні лічильні пристрої та перфокарти</span>
+          <span class="seq-handle">☰</span>
+        </div>
+        <div class="seq-item seq-c5" data-order="5">
+          <span>Персональні комп'ютери на мікропроцесорах та системи зі штучним інтелектом</span>
+          <span class="seq-handle">☰</span>
+        </div>
+        <div class="seq-item seq-c2" data-order="2">
+          <span>Обчислювальні машини на електронних вакуумних лампах (МЕСМ)</span>
+          <span class="seq-handle">☰</span>
+        </div>
+        <div class="seq-item seq-c4" data-order="3">
+          <span>Обчислювальні машини на напівпровідникових транзисторах</span>
+          <span class="seq-handle">☰</span>
+        </div>
+      </div>
+      <button type="button" class="btn-check" id="btn-check-2">Перевірити</button>
+    </section>
+
+    <!-- EXERCISE 3: Matching (2 Columns) -->
+    <section class="exercise-card" id="ex-3" data-ex="3">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 3 • Встановлення відповідності</span>
+        <span class="exercise-status" id="status-3">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Поєднай постаті та винаходи історії обчислювальної техніки з їхнім описом.</h3>
+      <p class="exercise-hint">Перетягни жовтий блок зліва на відповідний опис справа.</p>
+      <div class="match-grid">
+        <div class="match-col" id="match-sources-3">
+          <div class="match-source" data-pair="lebedev">Сергій Лебедєв</div>
+          <div class="match-source" data-pair="glushkov">Віктор Глушков</div>
+          <div class="match-source" data-pair="mesm">МЕСМ (1950–1951 рр.)</div>
+          <div class="match-source" data-pair="transistor">Транзистор</div>
+        </div>
+        <div class="match-col" id="match-targets-3">
+          <div class="match-target" data-pair="mesm">
+            <span>Перший у континентальній Європі комп'ютер, створений у Феофанії під Києвом</span>
+          </div>
+          <div class="match-target" data-pair="transistor">
+            <span>Напівпровідниковий прилад, що замінив вакуумні лампи в ЕОМ ІІ покоління</span>
+          </div>
+          <div class="match-target" data-pair="lebedev">
+            <span>Керівник лабораторії, під проводом якого було розроблено першу вітчизняну ЕОМ</span>
+          </div>
+          <div class="match-target" data-pair="glushkov">
+            <span>Засновник Інституту кібернетики в Києві та автор проєкту мережі ОГАС</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE 4: Image Labeling -->
+    <section class="exercise-card" id="ex-4" data-ex="4">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 4 • Підпис зображень</span>
+        <span class="exercise-status" id="status-4">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Підпиши сфери застосування SMART-технологій та Інтернету речей (IoT).</h3>
+      <p class="exercise-hint">Перетягни текстові картки праворуч у відповідні порожні блоки біля ілюстрацій.</p>
+      <div class="label-layout">
+        <div class="label-items-col">
+          <!-- Item 1: Smart Home -->
+          <div class="label-card">
+            <div class="label-svg-box">
+              <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+                <path d="M10 30L32 12L54 30V52H10V30Z" fill="#FFD166" stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round"></path>
+                <rect x="26" y="36" width="12" height="16" rx="2" fill="#118AB2"></rect>
+                <path d="M24 25C28.5 21 35.5 21 40 25" stroke="#06D6A0" stroke-width="3" stroke-linecap="round"></path>
+                <path d="M28 29C30.5 27 33.5 27 36 29" stroke="#06D6A0" stroke-width="3" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="label-dropzone" data-target="smart-home">Перетягни підпис сюди</div>
+          </div>
+
+          <!-- Item 2: Smart City -->
+          <div class="label-card">
+            <div class="label-svg-box">
+              <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="20" width="14" height="34" rx="2" fill="#118AB2"></rect>
+                <rect x="27" y="12" width="16" height="42" rx="2" fill="#06D6A0"></rect>
+                <rect x="46" y="26" width="10" height="28" rx="2" fill="#FFD166"></rect>
+                <circle cx="35" cy="20" r="2.2" fill="#FFFFFF"></circle>
+                <circle cx="35" cy="27" r="2.2" fill="#FFFFFF"></circle>
+                <circle cx="17" cy="28" r="2" fill="#FFFFFF"></circle>
+                <circle cx="17" cy="35" r="2" fill="#FFFFFF"></circle>
+              </svg>
+            </div>
+            <div class="label-dropzone" data-target="smart-city">Перетягни підпис сюди</div>
+          </div>
+
+          <!-- Item 3: Smart Medicine -->
+          <div class="label-card">
+            <div class="label-svg-box">
+              <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+                <rect x="22" y="8" width="20" height="48" rx="4" fill="#2B2D42"></rect>
+                <rect x="16" y="16" width="32" height="32" rx="8" fill="#FF6B6B" stroke="#2B2D42" stroke-width="2.5"></rect>
+                <path d="M21 32H27L30 25L34 39L37 32H43" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="label-dropzone" data-target="smart-med">Перетягни підпис сюди</div>
+          </div>
+
+          <!-- Item 4: Smart Agro -->
+          <div class="label-card">
+            <div class="label-svg-box">
+              <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+                <path d="M12 48C20 42 44 42 52 48" stroke="#06D6A0" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M32 44V28" stroke="#06D6A0" stroke-width="3.5" stroke-linecap="round"></path>
+                <path d="M32 34C25 34 22 28 22 24C28 24 32 28 32 34Z" fill="#06D6A0"></path>
+                <path d="M32 31C39 31 42 25 42 21C36 21 32 25 32 31Z" fill="#FFD166"></path>
+                <rect x="22" y="12" width="20" height="5" rx="2.5" fill="#118AB2"></rect>
+                <path d="M16 14.5H22M42 14.5H48" stroke="#2B2D42" stroke-width="2.5" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="label-dropzone" data-target="smart-agro">Перетягни підпис сюди</div>
+          </div>
+        </div>
+
+        <div class="label-chips-col" id="label-chips-4">
+          <div class="label-chip" data-label="smart-med">Розумна медицина (Smart Health)</div>
+          <div class="label-chip" data-label="smart-agro">Розумне агровиробництво (Smart Agro)</div>
+          <div class="label-chip" data-label="smart-home">Розумний дім (Smart Home)</div>
+          <div class="label-chip" data-label="smart-city">Розумне місто (Smart City)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE 5: Image Selection -->
+    <section class="exercise-card" id="ex-5" data-ex="5">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 5 • Вибір зображення</span>
+        <span class="exercise-status" id="status-5">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Натисни на піктограму, що символізує кваліфікований електронний підпис (КЕП) — криптографічний засіб підтвердження автора та цілісності електронного документа.</h3>
+      <p class="exercise-hint">Обери правильне зображення серед чотирьох варіантів.</p>
+      <div class="img-select-grid">
+        <!-- Option 1: IoT Thermostat -->
+        <button type="button" class="img-choice-btn" data-correct="false" aria-label="Варіант зображення 1">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="none">
+            <circle cx="42" cy="42" r="28" fill="#FFD166" stroke="#2B2D42" stroke-width="3"></circle>
+            <circle cx="42" cy="42" r="18" fill="#FFFFFF"></circle>
+            <path d="M42 30V42L50 47" stroke="#FF6B6B" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+        </button>
+
+        <!-- Option 2: Digital Signature (Document + Key + Seal) -->
+        <button type="button" class="img-choice-btn" data-correct="true" aria-label="Варіант зображення 2">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="none">
+            <rect x="16" y="12" width="38" height="50" rx="5" fill="#E8F6FA" stroke="#118AB2" stroke-width="3"></rect>
+            <path d="M24 24H44M24 33H40M24 42H34" stroke="#118AB2" stroke-width="3" stroke-linecap="round"></path>
+            <circle cx="54" cy="54" r="15" fill="#06D6A0" stroke="#2B2D42" stroke-width="2.5"></circle>
+            <path d="M48 54L52 58L61 49" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+
+        <!-- Option 3: Internet Marketing Megaphone -->
+        <button type="button" class="img-choice-btn" data-correct="false" aria-label="Варіант зображення 3">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="none">
+            <path d="M22 36L52 22V60L22 46V36Z" fill="#FF6B6B" stroke="#2B2D42" stroke-width="3" stroke-linejoin="round"></path>
+            <rect x="16" y="36" width="8" height="12" rx="2" fill="#FFD166" stroke="#2B2D42" stroke-width="2.5"></rect>
+            <path d="M58 32C62 36 62 46 58 50" stroke="#118AB2" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+        </button>
+
+        <!-- Option 4: Vacuum Tube -->
+        <button type="button" class="img-choice-btn" data-correct="false" aria-label="Варіант зображення 4">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="none">
+            <rect x="28" y="14" width="28" height="42" rx="14" fill="#F2EFE9" stroke="#2B2D42" stroke-width="3"></rect>
+            <rect x="26" y="54" width="32" height="10" rx="3" fill="#118AB2"></rect>
+            <path d="M36 64V71M42 64V71M48 64V71" stroke="#2B2D42" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M37 44V30L42 25L47 30V44" stroke="#FF6B6B" stroke-width="2.8" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- EXERCISE 6: Cloze with Word Bank -->
+    <section class="exercise-card" id="ex-6" data-ex="6">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 6 • Вставка слів із варіантами</span>
+        <span class="exercise-status" id="status-6">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Заповни пропуски в тексті про «Інтернет речей» та SMART-технології.</h3>
+      <p class="exercise-hint">Перетягни потрібні слова зі списку зверху у відповідні пропуски в тексті (серед слів є два зайвих).</p>
+      <div class="word-bank" id="word-bank-6">
+        <div class="word-chip" data-word="мережу">мережу</div>
+        <div class="word-chip" data-word="перфокарти">перфокарти</div>
+        <div class="word-chip" data-word="датчиків">датчиків</div>
+        <div class="word-chip" data-word="автоматично">автоматично</div>
+        <div class="word-chip" data-word="хмарні">хмарні</div>
+        <div class="word-chip" data-word="лампи">лампи</div>
+        <div class="word-chip" data-word="смартфон">смартфон</div>
+      </div>
+      <div class="cloze-text">
+        <strong>Інтернет речей (IoT)</strong> — це концепція об'єднання фізичних пристроїв у єдину комп'ютерну
+        <span class="blank-slot" data-answer="мережу">...</span>
+        для збору та обміну даними. Завдяки вбудованим сенсорам і мережі
+        <span class="blank-slot" data-answer="датчиків">...</span>
+        розумні прилади аналізують стан довкілля та
+        <span class="blank-slot" data-answer="автоматично">...</span>
+        ухвалюють рішення без постійного втручання людини. Зібрана інформація обробляється через
+        <span class="blank-slot" data-answer="хмарні">...</span>
+        сервіси, а користувач може зручно керувати системою дистанційно через свій
+        <span class="blank-slot" data-answer="смартфон">...</span>.
+      </div>
+    </section>
+
+    <!-- EXERCISE 7: Keyboard Fill in the Blanks -->
+    <section class="exercise-card" id="ex-7" data-ex="7">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 7 • Вставка слів із клавіатури</span>
+        <span class="exercise-status" id="status-7">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Впиши пропущені терміни про електронне урядування та інтернет-маркетинг.</h3>
+      <p class="exercise-hint">Надрукуй слова у полях і натисни кнопку «Перевірити».</p>
+      <div class="typing-list">
+        <div class="typing-row">
+          1. Комплекс заходів із просування товарів, послуг чи бренду в мережі Інтернет називається інтернет-<input type="text" class="text-input" data-answers="маркетинг" placeholder="введи слово">.
+        </div>
+        <div class="typing-row">
+          2. Колективне електронне звернення громадян до органів влади чи місцевого самоврядування через офіційний вебсайт називається електронна <input type="text" class="text-input" data-answers="петиція" placeholder="введи слово">.
+        </div>
+        <div class="typing-row">
+          3. Організація взаємодії громадян, бізнесу та держави за допомогою цифрових технологій називається електронне <input type="text" class="text-input" data-answers="урядування" placeholder="введи слово">.
+        </div>
+        <div class="typing-row">
+          4. Український державний портал і застосунок електронних послуг та цифрових документів має назву «<input type="text" class="text-input" data-answers="дія" placeholder="введи назву">».
+        </div>
+      </div>
+      <button type="button" class="btn-check" id="btn-check-7">Перевірити</button>
+    </section>
+
+    <!-- EXERCISE 8: Open Question -->
+    <section class="exercise-card" id="ex-8" data-ex="8">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 8 • Відкрите запитання</span>
+        <span class="exercise-status" id="status-8">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Як називається реквізит електронного документа, отриманий у результаті криптографічного перетворення даних, який підтверджує особу підписувача та цілісність документа?</h3>
+      <p class="exercise-hint">Введи точну назву з двох слів у називному відмінку однини та натисни «Перевірити».</p>
+      <div class="open-q-box">
+        <input type="text" class="text-input open-q-input" id="open-input-8" placeholder="Наприклад: цифровий ключ">
+        <button type="button" class="btn-check" id="btn-check-8">Перевірити</button>
+      </div>
+    </section>
+
+    <!-- EXERCISE 9: Multiple Choice (Additional 1) -->
+    <section class="exercise-card" id="ex-9" data-ex="9">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 9 • Вибір одного варіанта</span>
+        <span class="exercise-status" id="status-9">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Яка елементна база стала основою ЕОМ ІІІ покоління (1960–1970-ті роки) та дозволила суттєво зменшити габарити комп'ютерів?</h3>
+      <p class="exercise-hint">Натисни на правильний варіант відповіді.</p>
+      <div class="mc-options">
+        <button type="button" class="mc-btn" data-correct="false"><span class="mc-letter">А</span>Електронні вакуумні лампи</button>
+        <button type="button" class="mc-btn" data-correct="false"><span class="mc-letter">Б</span>Окремі напівпровідникові транзистори</button>
+        <button type="button" class="mc-btn" data-correct="true"><span class="mc-letter">В</span>Інтегральні мікросхеми (чипи)</button>
+        <button type="button" class="mc-btn" data-correct="false"><span class="mc-letter">Г</span>Механічні зубчасті колеса</button>
+      </div>
+    </section>
+
+    <!-- EXERCISE 10: Matching (Additional 2) -->
+    <section class="exercise-card" id="ex-10" data-ex="10">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 10 • Встановлення відповідності</span>
+        <span class="exercise-status" id="status-10">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Поєднай інструменти цифрової демократії та інтернет-маркетингу з їхнім призначенням.</h3>
+      <p class="exercise-hint">Перетягни елементи з лівої колонки на відповідні пояснення справа.</p>
+      <div class="match-grid">
+        <div class="match-col" id="match-sources-10">
+          <div class="match-source" data-pair="petition">Електронна петиція</div>
+          <div class="match-source" data-pair="egov">Електронне урядування</div>
+          <div class="match-source" data-pair="targeting">Таргетована реклама</div>
+          <div class="match-source" data-pair="opendata">Відкриті дані (Open Data)</div>
+        </div>
+        <div class="match-col" id="match-targets-10">
+          <div class="match-target" data-pair="targeting">
+            <span>Показ оголошень цільовій аудиторії в мережі за віком, інтересами чи локацією</span>
+          </div>
+          <div class="match-target" data-pair="petition">
+            <span>Колективне електронне звернення громадян до органів влади через вебсайт</span>
+          </div>
+          <div class="match-target" data-pair="opendata">
+            <span>Публічна інформація держави у форматі, придатному для автоматизованої обробки</span>
+          </div>
+          <div class="match-target" data-pair="egov">
+            <span>Взаємодія громадян, бізнесу та держави за допомогою інформаційних технологій</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE 11: Vertical Sequence (Additional 3 + Check button) -->
+    <section class="exercise-card" id="ex-11" data-ex="11">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 11 • Встановлення послідовності</span>
+        <span class="exercise-status" id="status-11">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Упорядкуй етапи розвитку програмних засобів від найперших (згори) до сучасних (знизу).</h3>
+      <p class="exercise-hint">Перетягни блоки вертикально, щоб вибудувати правильну хронологію, а потім натисни «Перевірити».</p>
+      <div class="seq-list" id="seq-list-11">
+        <div class="seq-item seq-c4" data-order="4">
+          <span>Операційні системи з графічним інтерфейсом користувача (GUI)</span>
+          <span class="seq-handle">☰</span>
+        </div>
+        <div class="seq-item seq-c2" data-order="2">
+          <span>Мова асемблера із символьними мнемокодами операцій</span>
+          <span class="seq-handle">☰</span>
+        </div>
+        <div class="seq-item seq-c5" data-order="5">
+          <span>Хмарні вебплатформи, мобільні екосистеми та сервіси ШІ</span>
+          <span class="seq-handle">☰</span>
+        </div>
+        <div class="seq-item seq-c1" data-order="1">
+          <span>Програмування безпосередньо в машинних кодах (0 та 1)</span>
+          <span class="seq-handle">☰</span>
+        </div>
+        <div class="seq-item seq-c3" data-order="3">
+          <span>Мови програмування високого рівня (Адресна мова, Fortran, Algol, Python)</span>
+          <span class="seq-handle">☰</span>
+        </div>
+      </div>
+      <button type="button" class="btn-check" id="btn-check-11">Перевірити</button>
+    </section>
+
+    <!-- EXERCISE 12: Image Selection (Additional 4) -->
+    <section class="exercise-card" id="ex-12" data-ex="12">
+      <div class="exercise-header">
+        <span class="exercise-tag">Вправа 12 • Вибір зображення</span>
+        <span class="exercise-status" id="status-12">Не виконано</span>
+      </div>
+      <h3 class="exercise-title">Натисни на піктограму, що зображує перфокарту — носій інформації з пробитими отворами для введення програм у ранніх обчислювальних машинах.</h3>
+      <p class="exercise-hint">Обери правильну ілюстрацію серед чотирьох варіантів.</p>
+      <div class="img-select-grid">
+        <!-- Option 1: Cloud Server -->
+        <button type="button" class="img-choice-btn" data-correct="false" aria-label="Варіант зображення 1">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="none">
+            <path d="M24 54H60C66.5 54 71 49.2 71 43C71 37.2 66.8 32.6 61.2 32.1C59.3 23.4 51.6 17 42.3 17C32.2 17 24 24.6 23.1 34.4C17.4 35.4 13 40.3 13 46.2C13 50.6 17.8 54 24 54Z" fill="#A0C4FF" stroke="#118AB2" stroke-width="3"></path>
+          </svg>
+        </button>
+
+        <!-- Option 2: Punch Card (Correct) -->
+        <button type="button" class="img-choice-btn" data-correct="true" aria-label="Варіант зображення 2">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="none">
+            <path d="M16 24L25 16H68V68H16V24Z" fill="#FFD166" stroke="#2B2D42" stroke-width="3" stroke-linejoin="round"></path>
+            <rect x="24" y="26" width="5" height="9" rx="1" fill="#2B2D42"></rect>
+            <rect x="34" y="34" width="5" height="9" rx="1" fill="#2B2D42"></rect>
+            <rect x="44" y="26" width="5" height="9" rx="1" fill="#2B2D42"></rect>
+            <rect x="54" y="42" width="5" height="9" rx="1" fill="#2B2D42"></rect>
+            <rect x="24" y="48" width="5" height="9" rx="1" fill="#2B2D42"></rect>
+            <rect x="39" y="50" width="5" height="9" rx="1" fill="#2B2D42"></rect>
+          </svg>
+        </button>
+
+        <!-- Option 3: Smartphone 2FA -->
+        <button type="button" class="img-choice-btn" data-correct="false" aria-label="Варіант зображення 3">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="none">
+            <rect x="25" y="12" width="34" height="60" rx="6" fill="#2B2D42"></rect>
+            <rect x="29" y="18" width="26" height="46" rx="2" fill="#FFFFFF"></rect>
+            <rect x="35" y="36" width="14" height="12" rx="2" fill="#06D6A0"></rect>
+            <path d="M38 36V32C38 29.8 39.8 28 42 28C44.2 28 46 29.8 46 32V36" stroke="#118AB2" stroke-width="2.8"></path>
+          </svg>
+        </button>
+
+        <!-- Option 4: SSD Drive -->
+        <button type="button" class="img-choice-btn" data-correct="false" aria-label="Варіант зображення 4">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="none">
+            <rect x="18" y="22" width="48" height="40" rx="6" fill="#118AB2" stroke="#2B2D42" stroke-width="3"></rect>
+            <rect x="26" y="30" width="32" height="16" rx="2" fill="#FFFFFF"></rect>
+            <circle cx="26" cy="54" r="3" fill="#06D6A0"></circle>
+            <circle cx="35" cy="54" r="3" fill="#FFD166"></circle>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <footer class="footer-download">
+      <h2>Збережи інтерактивний аркуш на свій пристрій</h2>
+      <p>Завантаж автономну HTML-сторінку, щоб виконувати завдання офлайн у будь-якому браузері на комп'ютері, планшеті чи смартфоні.</p>
+      <button type="button" class="btn-download" id="btn-download-html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3V16M12 16L7 11M12 16L17 11M4 20H20" stroke="#2B2D42" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        Скачати файл HTML
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const TOTAL_EXERCISES = 12;
+      const completedSet = new Set();
+
+      /* ---------------------------------------------------------
+       * Student Name & Surname Sync
+       * --------------------------------------------------------- */
+      const studentInput = document.getElementById('student-name-input');
+      const studentStatusBadge = document.getElementById('student-status-badge');
+      const headerStudentPill = document.getElementById('header-student-pill');
+
+      function syncStudentName() {
+        const val = studentInput.value.trim();
+        if (val) {
+          studentInput.classList.add('has-value');
+          studentStatusBadge.classList.add('active');
+          studentStatusBadge.textContent = `Учень / учениця: ${val}`;
+          headerStudentPill.textContent = val;
+          headerStudentPill.classList.add('visible');
+        } else {
+          studentInput.classList.remove('has-value');
+          studentStatusBadge.classList.remove('active');
+          studentStatusBadge.textContent = 'Підпиши роботу перед виконанням';
+          headerStudentPill.textContent = '';
+          headerStudentPill.classList.remove('visible');
+        }
+      }
+
+      if (studentInput) {
+        studentInput.addEventListener('input', syncStudentName);
+        syncStudentName();
+      }
+
+      function updateProgress() {
+        const count = completedSet.size;
+        const label = document.getElementById('progress-label');
+        const fill = document.getElementById('progress-fill');
+        if (label) label.textContent = `Виконано: ${count} / ${TOTAL_EXERCISES} завдань`;
+        if (fill) fill.style.width = `${Math.round((count / TOTAL_EXERCISES) * 100)}%`;
+      }
+
+      function markExerciseDone(exNum) {
+        completedSet.add(exNum);
+        const card = document.getElementById(`ex-${exNum}`);
+        const status = document.getElementById(`status-${exNum}`);
+        if (card) card.classList.add('completed');
+        if (status) status.textContent = 'Виконано ✓';
+        updateProgress();
+      }
+
+      function triggerErrorFlash(el, clearInput = false) {
+        el.classList.remove('shake-error');
+        void el.offsetWidth;
+        el.classList.add('shake-error');
+        setTimeout(() => {
+          el.classList.remove('shake-error');
+          if (clearInput && 'value' in el) {
+            el.value = '';
+          }
+        }, 1000);
+      }
+
+      /* ---------------------------------------------------------
+       * 1 & 9: Multiple Choice
+       * --------------------------------------------------------- */
+      function initMultipleChoice(exNum) {
+        const card = document.getElementById(`ex-${exNum}`);
+        const buttons = card.querySelectorAll('.mc-btn');
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (completedSet.has(exNum)) return;
+            const isCorrect = btn.dataset.correct === 'true';
+            if (isCorrect) {
+              btn.classList.add('state-correct');
+              buttons.forEach((b) => (b.disabled = true));
+              markExerciseDone(exNum);
+            } else {
+              triggerErrorFlash(btn);
+            }
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+       * 5 & 12: Image Selection
+       * --------------------------------------------------------- */
+      function initImageSelection(exNum) {
+        const card = document.getElementById(`ex-${exNum}`);
+        const buttons = card.querySelectorAll('.img-choice-btn');
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (completedSet.has(exNum)) return;
+            const isCorrect = btn.dataset.correct === 'true';
+            if (isCorrect) {
+              btn.classList.add('state-correct');
+              buttons.forEach((b) => (b.disabled = true));
+              markExerciseDone(exNum);
+            } else {
+              triggerErrorFlash(btn);
+            }
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+       * 2 & 11: Vertical Sequence Sorting (Pointer Events + Check Button)
+       * --------------------------------------------------------- */
+      function initSequenceSorting(exNum, listId, checkBtnId) {
+        const list = document.getElementById(listId);
+        const checkBtn = document.getElementById(checkBtnId);
+
+        if (checkBtn) {
+          checkBtn.addEventListener('click', () => {
+            if (completedSet.has(exNum)) return;
+            const items = Array.from(list.querySelectorAll('.seq-item'));
+            let allCorrect = true;
+
+            items.forEach((item, idx) => {
+              if (Number(item.dataset.order) !== idx + 1) {
+                allCorrect = false;
+                triggerErrorFlash(item);
+              }
+            });
+
+            if (allCorrect) {
+              items.forEach((item) => item.classList.add('locked'));
+              checkBtn.disabled = true;
+              markExerciseDone(exNum);
+            }
+          });
+        }
+
+        list.addEventListener('pointerdown', (e) => {
+          const item = e.target.closest('.seq-item');
+          if (!item || item.classList.contains('locked') || completedSet.has(exNum)) return;
+          e.preventDefault();
+
+          const rect = item.getBoundingClientRect();
+          const offsetY = e.clientY - rect.top;
+
+          const placeholder = document.createElement('div');
+          placeholder.style.height = `${rect.height}px`;
+          placeholder.style.borderRadius = '14px';
+          placeholder.style.border = '2px dashed #118AB2';
+          placeholder.style.background = 'rgba(17, 138, 178, 0.08)';
+
+          item.parentNode.insertBefore(placeholder, item);
+          item.classList.add('drag-ghost');
+          item.style.width = `${rect.width}px`;
+          item.style.left = `${rect.left}px`;
+          item.style.top = `${e.clientY - offsetY}px`;
+          document.body.appendChild(item);
+
+          function onMove(ev) {
+            item.style.top = `${ev.clientY - offsetY}px`;
+            const siblings = Array.from(list.querySelectorAll('.seq-item'));
+            for (const sib of siblings) {
+              const sibRect = sib.getBoundingClientRect();
+              const midY = sibRect.top + sibRect.height / 2;
+              if (ev.clientY < midY) {
+                list.insertBefore(placeholder, sib);
+                return;
+              }
+            }
+            list.appendChild(placeholder);
+          }
+
+          function onUp() {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            item.classList.remove('drag-ghost');
+            item.style.width = '';
+            item.style.left = '';
+            item.style.top = '';
+            list.insertBefore(item, placeholder);
+            placeholder.remove();
+          }
+
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+        });
+      }
+
+      /* ---------------------------------------------------------
+       * Universal Drag-and-Drop Helper for Matching, Labels & Cloze
+       * --------------------------------------------------------- */
+      function setupPointerDrag(draggableSelector, dropzoneSelector, onDropCallback) {
+        document.addEventListener('pointerdown', (e) => {
+          const source = e.target.closest(draggableSelector);
+          if (!source || source.classList.contains('used')) return;
+          e.preventDefault();
+
+          const rect = source.getBoundingClientRect();
+          const offsetX = e.clientX - rect.left;
+          const offsetY = e.clientY - rect.top;
+
+          const ghost = source.cloneNode(true);
+          ghost.classList.add('drag-ghost');
+          ghost.style.width = `${rect.width}px`;
+          ghost.style.left = `${rect.left}px`;
+          ghost.style.top = `${rect.top}px`;
+          document.body.appendChild(ghost);
+          source.style.opacity = '0.45';
+
+          let activeZone = null;
+
+          function getZoneUnder(x, y) {
+            ghost.style.display = 'none';
+            const el = document.elementFromPoint(x, y);
+            ghost.style.display = '';
+            return el ? el.closest(dropzoneSelector) : null;
+          }
+
+          function onMove(ev) {
+            ghost.style.left = `${ev.clientX - offsetX}px`;
+            ghost.style.top = `${ev.clientY - offsetY}px`;
+            const zone = getZoneUnder(ev.clientX, ev.clientY);
+            if (activeZone && activeZone !== zone) {
+              activeZone.classList.remove('drag-over');
+            }
+            if (zone) {
+              zone.classList.add('drag-over');
+            }
+            activeZone = zone;
+          }
+
+          function onUp(ev) {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            if (activeZone) activeZone.classList.remove('drag-over');
+            const dropZone = getZoneUnder(ev.clientX, ev.clientY);
+            ghost.remove();
+            source.style.opacity = '';
+            if (dropZone) {
+              onDropCallback(source, dropZone);
+            }
+          }
+
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+        });
+      }
+
+      /* 3 & 10: Matching */
+      setupPointerDrag('.match-source', '.match-target', (source, target) => {
+        const card = target.closest('.exercise-card');
+        const exNum = Number(card.dataset.ex);
+        if (target.classList.contains('matched')) return;
+
+        if (source.dataset.pair === target.dataset.pair) {
+          source.classList.add('used');
+          target.classList.add('matched');
+          const badge = document.createElement('span');
+          badge.className = 'matched-badge';
+          badge.textContent = `✓ ${source.textContent.trim()}`;
+          target.prepend(badge);
+
+          const total = card.querySelectorAll('.match-target').length;
+          const matched = card.querySelectorAll('.match-target.matched').length;
+          if (matched === total) markExerciseDone(exNum);
+        } else {
+          triggerErrorFlash(source);
+          triggerErrorFlash(target);
+        }
+      });
+
+      /* 4: Image Labeling */
+      setupPointerDrag('.label-chip', '.label-dropzone', (chip, zone) => {
+        const card = zone.closest('.exercise-card');
+        const exNum = Number(card.dataset.ex);
+        if (zone.classList.contains('filled')) return;
+
+        if (chip.dataset.label === zone.dataset.target) {
+          chip.classList.add('used');
+          zone.classList.add('filled');
+          zone.textContent = chip.textContent.trim();
+
+          const total = card.querySelectorAll('.label-dropzone').length;
+          const filled = card.querySelectorAll('.label-dropzone.filled').length;
+          if (filled === total) markExerciseDone(exNum);
+        } else {
+          triggerErrorFlash(chip);
+          triggerErrorFlash(zone);
+        }
+      });
+
+      /* 6: Cloze with Word Bank */
+      setupPointerDrag('.word-chip', '.blank-slot', (chip, slot) => {
+        const card = slot.closest('.exercise-card');
+        const exNum = Number(card.dataset.ex);
+        if (slot.classList.contains('filled')) return;
+
+        if (chip.dataset.word === slot.dataset.answer) {
+          chip.classList.add('used');
+          slot.classList.add('filled');
+          slot.textContent = chip.textContent.trim();
+
+          const total = card.querySelectorAll('.blank-slot').length;
+          const filled = card.querySelectorAll('.blank-slot.filled').length;
+          if (filled === total) markExerciseDone(exNum);
+        } else {
+          triggerErrorFlash(chip);
+          triggerErrorFlash(slot);
+        }
+      });
+
+      /* ---------------------------------------------------------
+       * 7: Keyboard Fill in the Blanks
+       * --------------------------------------------------------- */
+      const btnCheck7 = document.getElementById('btn-check-7');
+      btnCheck7.addEventListener('click', () => {
+        const card = document.getElementById('ex-7');
+        const inputs = Array.from(card.querySelectorAll('.text-input'));
+        let allCorrect = true;
+
+        inputs.forEach((inp) => {
+          if (inp.disabled) return;
+          const val = inp.value.trim().toLowerCase();
+          const expected = inp.dataset.answers.toLowerCase().split('|');
+          if (expected.includes(val)) {
+            inp.classList.remove('shake-error');
+            inp.classList.add('state-correct');
+            inp.disabled = true;
+          } else {
+            allCorrect = false;
+            triggerErrorFlash(inp, false);
+          }
+        });
+
+        if (allCorrect) {
+          btnCheck7.disabled = true;
+          markExerciseDone(7);
+        }
+      });
+
+      /* ---------------------------------------------------------
+       * 8: Open Question (Strict single answer, clears on wrong)
+       * --------------------------------------------------------- */
+      const btnCheck8 = document.getElementById('btn-check-8');
+      const openInput8 = document.getElementById('open-input-8');
+      btnCheck8.addEventListener('click', () => {
+        if (completedSet.has(8)) return;
+        const val = openInput8.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (val === 'електронний підпис') {
+          openInput8.classList.add('state-correct');
+          openInput8.disabled = true;
+          btnCheck8.disabled = true;
+          markExerciseDone(8);
+        } else {
+          triggerErrorFlash(btnCheck8, false);
+          triggerErrorFlash(openInput8, true);
+        }
+      });
+
+      /* ---------------------------------------------------------
+       * Initialize Exercises
+       * --------------------------------------------------------- */
+      initMultipleChoice(1);
+      initSequenceSorting(2, 'seq-list-2', 'btn-check-2');
+      initImageSelection(5);
+      initMultipleChoice(9);
+      initSequenceSorting(11, 'seq-list-11', 'btn-check-11');
+      initImageSelection(12);
+
+      /* ---------------------------------------------------------
+       * Reset All Button
+       * --------------------------------------------------------- */
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        window.location.reload();
+      });
+
+      /* ---------------------------------------------------------
+       * Download Clean HTML File
+       * --------------------------------------------------------- */
+      document.getElementById('btn-download-html').addEventListener('click', () => {
+        const clone = document.documentElement.cloneNode(true);
+
+        // Preserve student name if entered, or leave empty if blank
+        const clonedStudentInput = clone.querySelector('#student-name-input');
+        if (clonedStudentInput && studentInput) {
+          clonedStudentInput.setAttribute('value', studentInput.value.trim());
+        }
+
+        // Reset interactive states in cloned DOM so exported file is clean
+        clone.querySelectorAll('.exercise-card').forEach((c) => c.classList.remove('completed'));
+        clone.querySelectorAll('.exercise-status').forEach((s) => (s.textContent = 'Не виконано'));
+        const pLabel = clone.querySelector('#progress-label');
+        if (pLabel) pLabel.textContent = `Виконано: 0 / ${TOTAL_EXERCISES} завдань`;
+        const pFill = clone.querySelector('#progress-fill');
+        if (pFill) pFill.style.width = '0%';
+
+        clone.querySelectorAll('.mc-btn, .img-choice-btn, .btn-check').forEach((b) => {
+          b.disabled = false;
+          b.classList.remove('state-correct', 'shake-error');
+        });
+
+        clone.querySelectorAll('.seq-item').forEach((item) => item.classList.remove('locked'));
+        clone.querySelectorAll('.match-source, .label-chip, .word-chip').forEach((el) => el.classList.remove('used'));
+
+        clone.querySelectorAll('.match-target').forEach((t) => {
+          t.classList.remove('matched', 'drag-over');
+          const badge = t.querySelector('.matched-badge');
+          if (badge) badge.remove();
+        });
+
+        clone.querySelectorAll('.label-dropzone').forEach((z) => {
+          z.classList.remove('filled', 'drag-over');
+          z.textContent = 'Перетягни підпис сюди';
+        });
+
+        clone.querySelectorAll('.blank-slot').forEach((s) => {
+          s.classList.remove('filled', 'drag-over');
+          s.textContent = '...';
+        });
+
+        clone.querySelectorAll('.text-input').forEach((inp) => {
+          inp.disabled = false;
+          inp.value = '';
+          inp.classList.remove('state-correct', 'shake-error');
+        });
+
+        clone.querySelectorAll('.drag-ghost').forEach((g) => g.remove());
+
+        const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'robochyi_arkush_IT_ta_suspilstvo_9_klas.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+
+
+</body></html>
